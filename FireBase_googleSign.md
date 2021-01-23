@@ -24,7 +24,6 @@ https://github.com/android/fit-samples/tree/master/StepCounterKotlin
 次に考えた事
 
 ・ACTIVITY_RECOGNITIONのpermissionのパーミションは、ジョイフルでは必要ない。
-
 ・↑上記の手順が、googleSignInを直接使う場合の手法で、ジョイフルは、FireBaseを経由しているので、これではNG
 
 次に試した事
