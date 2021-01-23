@@ -50,6 +50,7 @@ SHA1を入れ込んだ後、google-services.jsonは、
 googleAPIConsol側では「OAuth2.0クライアントID」を新たに設定する必要はない。    
 （FireBaseが連携していてFireBase側が自動的にOAuth 2.0クライアントIDを作成する） 
    
+<img width="1059" alt="スクリーンショット 2021-01-23 午後0 20 08" src="https://user-images.githubusercontent.com/8637088/105567675-03224100-5d77-11eb-8775-581fd09b2a5f.png">
 
 val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)  
 					.requestIdToken(getString(R.string.default_web_client_id))  
