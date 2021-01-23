@@ -4,22 +4,27 @@ FireBaseのgoogleSign連携のやり方（ApiException12500でハマりまくっ
 
 https://www.it-swarm-ja.tech/ja/android/comgoogleandroidgmscommonapiapiexception：12500/807023360/
 
-↑にある情報は全て試した。</br>
+↑にある情報は全て試した。
 
-まずやった事</br>
+まずやった事
 
-手順　</br>
-https://console.developers.google.com/apis/dashboard?project=unerry-pj-joyfull-dev</br>
-にて</br>
-・googleApiConsoleにて、APIとサービスの有効化でFitness APIを追加</br>
-・認証情報にてOAuth 2.0 クライアントIDを追加（Android）SHA1のフィンガープリントを設定</br>
-↑を行って、</br>
-ACTIVITY_RECOGNITIONのpermissionを追加</br>
-して、必要なコードを挿入すれば、連携できる</br>
-https://github.com/android/fit-samples/tree/master/StepCounterKotlin</br>
-上記にサンプルコードがある。</br>
+手順
 
-↑を試してみて、無事連携できる事が判明。</br>
+https://console.developers.google.com/apis/dashboard?project=unerry-pj-joyfull-dev
+
+にて
+
+・googleApiConsoleにて、APIとサービスの有効化でFitness APIを追加
+・認証情報にてOAuth 2.0 クライアントIDを追加（Android）SHA1のフィンガープリントを設定
+
+↑を行って、
+ACTIVITY_RECOGNITIONのpermissionを追加
+して、必要なコードを挿入すれば、連携できる
+
+https://github.com/android/fit-samples/tree/master/StepCounterKotlin
+上記にサンプルコードがある。
+
+↑を試してみて、無事連携できる事が判明。
 
 ・ACTIVITY_RECOGNITIONのpermissionのパーミションは、ジョイフルでは必要ない。</br>
 ・↑上記の手順が、googleSignInを直接使う場合の手法で、ジョイフルは、FireBaseを経由しているので、これではNG</br>
