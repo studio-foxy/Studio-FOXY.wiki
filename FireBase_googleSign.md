@@ -21,6 +21,7 @@ https://github.com/android/fit-samples/tree/master/StepCounterKotlin
 上記にサンプルコードがある。
 ↑を試してみて、無事連携できる事が判明。
 
+次に考えた事
 ・ACTIVITY_RECOGNITIONのpermissionのパーミションは、ジョイフルでは必要ない。
 ・↑上記の手順が、googleSignInを直接使う場合の手法で、ジョイフルは、FireBaseを経由しているので、これではNG
 
