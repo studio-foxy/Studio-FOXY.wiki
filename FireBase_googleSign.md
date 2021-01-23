@@ -29,7 +29,24 @@ https://qiita.com/TsubasaSato/items/f83778965ae179fd3baf
 
 気づいた事  
 SHA1を入れ込んだ後、google-services.jsonは、  
-画面によって、更新される時とされない時があるので、SHAIが埋め込まれているかを確認した方がいい。    
+画面によって、更新される時とされない時があるので、SHA1が埋め込まれているかを確認した方がいい。   
+埋め込まれている場合   
+ "oauth_client": [   
+        {   
+          "client_id": "168146608005-qbds0os63d5fbb06a6ejdnhs14va2ubu.apps.googleusercontent.com",   
+          "client_type": 1,   
+          "android_info": {   
+            "package_name": "jp.co.unerry.BBCouponAppJoyfull.staging",   
+            "certificate_hash": "fe777e61ca90b6fefa6c52536f83f090cde515df"   
+          }   
+        },   
+        {   
+          "client_id": "168146608005-klo8j03cvtr8ilkp4l0hr9hgqsts0jlf.apps.googleusercontent.com",   
+          "client_type": 3   
+        }   
+      ],   
+上記のようになる。    
+
 googleAPIConsol側ではSHA1を新たに設定する必要はない。    
 （FireBaseが連携しているからFireBase側が自動的にOAuth 2.0 クライアント IDを作成する）    
 
