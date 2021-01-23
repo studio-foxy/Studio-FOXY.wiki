@@ -1,13 +1,11 @@
 FireBaseのgoogleSignを使いgoogleFitに連携する
 
 FireBaseのgoogleSign連携のやり方（ApiException12500でハマりまくったので）  
-https://www.it-swarm-ja.tech/ja/android/comgoogleandroidgmscommonapiapiexception：12500/807023360/  
-↑にある情報は全て試した。  
 
 はじめにやった事。googleSignとgoogleFitを探る。  
    
 https://github.com/android/fit-samples/tree/master/StepCounterKotlin  
-上記にサンプルコードを使い、googleSignをして歩数を取得すること。  
+上記のサンプルコードを使い、googleSignをして歩数を取得すること。  
 
 ・googleApiConsoleにて、APIとサービスの有効化でFitness APIを追加  
 ・認証情報にてOAuth 2.0 クライアントIDを追加（Android）SHA1のフィンガープリントを設定  
@@ -22,10 +20,18 @@ ACTIVITY_RECOGNITIONのpermissionを追加
 ・↑上記の手順はgoogleSignInを直接使う場合の手法で、ジョイフルは、FireBaseを経由しているので、これではNG  
 
 次に試した事  
-FirebaseのAuthenticationのサンプルをみて、実装。  
-SHA1を入れ込んだ後、google-services.jsonは、画面によって、更新される時とされない時があるので、SHAIが埋め込まれているかを確認  
-googleAPIConsol側ではSHA1を新たに設定する必要はない。  
-（FireBaseが連携しているからFireBase側が自動的にOAuth 2.0 クライアント IDを作成する）  
+
+https://qiita.com/TsubasaSato/items/f83778965ae179fd3baf  
+上記のサンプルコードを入れ込むが、  
+なぜか、Fitness情報にアクセスするには、googleにサインインしている必要があるというエラーメッセージ。  
+で、FirebaseのAuthenticationのサンプルをみて、実装。    
+が、ApiException12500だったり、ApiException10というエラーでgoogleSignできず...    
+
+気づいた事  
+SHA1を入れ込んだ後、google-services.jsonは、  
+画面によって、更新される時とされない時があるので、SHAIが埋め込まれているかを確認した方がいい。    
+googleAPIConsol側ではSHA1を新たに設定する必要はない。    
+（FireBaseが連携しているからFireBase側が自動的にOAuth 2.0 クライアント IDを作成する）    
 
 val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)  
 					.requestIdToken(getString(R.string.default_web_client_id))  
@@ -33,7 +39,11 @@ val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
 					.build()  
 requestIdTokenに入れ込む値は、OAuth 2.0 クライアント ID内のweb_client_id。  
 この設定をやっても、ApiException12500で認証通らず...  
-  
+
+https://www.it-swarm-ja.tech/ja/android/comgoogleandroidgmscommonapiapiexception：12500/807023360/  
+↑にある情報は全て試した。  
+
+で、SHA1がやはり怪しいと思い...  
 デバッグ用には、SHA1のフィンガープリントに、debug.keystoreを使っているので、  
 cd ~/.android/で、debug.keystore.lock　debug.keystoreを削除した。  
 で、AndroidStudioで、buildすると、新しいdebug.keystore.lock　debug.keystoreが自動的に生成されるので、  
