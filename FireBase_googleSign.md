@@ -16,8 +16,8 @@ ACTIVITY_RECOGNITIONのpermissionを追加
 
 次に考えた事  
 
-・ACTIVITY_RECOGNITIONのpermissionのパーミションは、ジョイフルでは必要ない。  
-・↑上記の手順はgoogleSignInを直接使う場合の手法で、ジョイフルは、FireBaseを経由しているので、これではNG  
+・ACTIVITY_RECOGNITIONのpermissionのパーミションは、今回のアプリでは必要ない。  
+・↑上記の手順はgoogleSignInを直接使う場合の手法で、今回のアプリは、FireBaseを経由しているので、これではNG  
 
 次に試した事  
 
@@ -36,7 +36,7 @@ SHA1を入れ込んだ後、google-services.jsonは、
 >           "client_id": "168146608005-qbds0os63d5fbb06a6ejdnhs14va2ubu.apps.googleusercontent.com",  
 >           "client_type": 1,  
 >           "android_info": {  
->             "package_name": "jp.co.unerry.BBCouponAppJoyfull.staging",  
+>             "package_name": "(ここは、該当アプリのパッケージ名を挿入）",  
 >             "certificate_hash": "fe777e61ca90b6fefa6c52536f83f090cde515df"  
 >           }  
 >         },  
