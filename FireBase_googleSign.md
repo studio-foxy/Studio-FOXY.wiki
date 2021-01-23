@@ -1,7 +1,9 @@
 FireBaseのgoogleSign連携
 
-FireBaseのgoogleSign連携のやり方（ApiException12500でハマりまくったので）</br>
-https://www.it-swarm-ja.tech/ja/android/comgoogleandroidgmscommonapiapiexception：12500/807023360/</br>
+FireBaseのgoogleSign連携のやり方（ApiException12500でハマりまくったので）
+
+https://www.it-swarm-ja.tech/ja/android/comgoogleandroidgmscommonapiapiexception：12500/807023360/
+
 ↑にある情報は全て試した。</br>
 
 まずやった事</br>
