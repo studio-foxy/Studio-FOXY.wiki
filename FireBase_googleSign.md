@@ -17,6 +17,7 @@ ACTIVITY_RECOGNITIONのpermissionを追加
 して、必要なコードを挿入すれば、連携できる
 
 https://github.com/android/fit-samples/tree/master/StepCounterKotlin
+
 上記にサンプルコードがある。
 ↑を試してみて、無事連携できる事が判明。
 
