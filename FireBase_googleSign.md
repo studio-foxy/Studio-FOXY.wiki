@@ -67,4 +67,4 @@ https://www.it-swarm-ja.tech/ja/android/comgoogleandroidgmscommonapiapiexception
 デバッグ用には、SHA1のフィンガープリントに、debug.keystoreを使っているので、  
 cd ~/.android/で、debug.keystore.lock　debug.keystoreを削除した。  
 で、AndroidStudioで、buildすると、新しいdebug.keystore.lock　debug.keystoreが自動的に生成されるので、  
-それを使って、SHA1フィンガープリントをFireBaseのAndroidアプリに設定したところ、無事、認証が通り、歩数取得が成功がした。  
+それを使って、SHA1フィンガープリントをFireBaseのAndroidアプリに設定したところ、無事、認証が通り、歩数取得が成功した。  
