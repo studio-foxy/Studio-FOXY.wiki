@@ -69,30 +69,30 @@ googleAPIConsol側で、OAuthの同意画面を作成、アプリの設定をす
 テスト段階では、テストユーザーだけが利用できるよう。    
 アプリを公開するには、承認が必要なようなので、事前に承認を依頼した方がいい。    
 
-サインイン方法
-1:---------
-fun GoogleSignIn_requestPermissions(){
-		GoogleSignIn.requestPermissions(
-				this,
-				RequestCode.REQUEST_GOOGLESIGNIN,
-				GoogleSignIn.getLastSignedInAccount(this),
-				fitnessOptions
-		)
-	}
+サインイン方法    
+1:---------    
+fun GoogleSignIn_requestPermissions(){    
+		GoogleSignIn.requestPermissions(    
+				this,    
+				RequestCode.REQUEST_GOOGLESIGNIN,    
+				GoogleSignIn.getLastSignedInAccount(this),    
+				fitnessOptions    
+		)    
+	}    
 
-2:-----------
-fun FireBaseGoogleSignIn(){
-		val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-				.requestIdToken(getString(R.string.default_web_client_id))
-				.build()
-		var googleSignInClient: GoogleSignInClient
-		googleSignInClient = GoogleSignIn.getClient(this, gso)
-		val signInIntent = googleSignInClient.signInIntent
-		startActivityForResult(signInIntent, RequestCode.REQUEST_GOOGLESIGNIN)
-	}
-↑上記、どちらの方法でも、ログインできる。
+2:-----------    
+fun FireBaseGoogleSignIn(){    
+		val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)    
+				.requestIdToken(getString(R.string.default_web_client_id))    
+				.build()    
+		var googleSignInClient: GoogleSignInClient    
+		googleSignInClient = GoogleSignIn.getClient(this, gso)    
+		val signInIntent = googleSignInClient.signInIntent    
+		startActivityForResult(signInIntent, RequestCode.REQUEST_GOOGLESIGNIN)    
+	}    
+↑上記、どちらの方法でも、ログインできる。    
 
-ハマりどころ。
+ハマりどころ。    
 
 requestIdTokenに入れ込む値は、OAuth 2.0 クライアント ID内のweb_client_id。  
 この設定をやっても、ApiException12500で認証通らず...  
