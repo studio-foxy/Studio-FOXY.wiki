@@ -28,7 +28,6 @@ Firebase側のandroidアプリ設定にSHA1を挿入する。
 SHA1が挿入されると、google-services.jsonが自動的に新しいものに更新されるので、
 そのgoogle-services.jsonをプロジェクトの該当箇所に設置
 FirebaseのAuthenticationで、googleを有効にする。
-<img width="1052" alt="スクリーンショット 2021-01-31 午後11 11 52" src="https://user-images.githubusercontent.com/8637088/106386752-e1315a00-6419-11eb-84be-cdd37fb51cd7.png">
 
 気づいた事  
 SHA1を入れ込んだ後、google-services.jsonは、  
@@ -52,6 +51,7 @@ SHA1を入れ込んだ後、google-services.jsonは、
 
 googleAPIConsol側では「OAuth2.0クライアントID」を新たに設定する必要はない。    
 （FireBaseが連携していてFireBase側が自動的にOAuth 2.0クライアントIDを作成する） 
+
    
 ![スクリーンショット 2021-01-23 午後0 20 08](https://user-images.githubusercontent.com/8637088/105568016-ad9b6380-5d79-11eb-92a9-def28e127557.png)
 
