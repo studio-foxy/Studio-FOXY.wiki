@@ -24,10 +24,10 @@ ACTIVITY_RECOGNITIONのpermissionを追加
 FirebaseのAuthenticationのサンプルをみて、実装。    
 が、ApiException12500だったり、ApiException10というエラーでgoogleSignできず...    
 
-Firebase側のandroidアプリ設定にSHA1を挿入する。
-SHA1が挿入されると、google-services.jsonが自動的に新しいものに更新されるので、
-そのgoogle-services.jsonをプロジェクトの該当箇所に設置
-FirebaseのAuthenticationで、googleを有効にする。
+Firebase側のandroidアプリ設定にSHA1を挿入する。   
+SHA1が挿入されると、google-services.jsonが自動的に新しいものに更新されるので、   
+そのgoogle-services.jsonをプロジェクトの該当箇所に設置   
+FirebaseのAuthenticationで、googleを有効にする。   
 
 気づいた事  
 SHA1を入れ込んだ後、google-services.jsonは、  
