@@ -55,7 +55,7 @@ googleAPIConsol側では「OAuth2.0クライアントID」を新たに設定す�
    
 ![スクリーンショット 2021-01-23 午後0 20 08](https://user-images.githubusercontent.com/8637088/105568016-ad9b6380-5d79-11eb-92a9-def28e127557.png)
 
-googleAPIConsol側で、OAuthの同意画面を作李、アプリの設定をする。    
+googleAPIConsol側で、OAuthの同意画面を作成、アプリの設定をする。    
 ・サポートメールアドレス    
 ・アプリケーションのホームページ    
 ・プライバシポリシーへのリンク    
