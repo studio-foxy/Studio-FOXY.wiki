@@ -21,11 +21,14 @@ ACTIVITY_RECOGNITIONのpermissionを追加
 
 次に試した事  
 
-https://qiita.com/TsubasaSato/items/f83778965ae179fd3baf  
-上記のサンプルコードを入れ込むが、  
-なぜか、Fitness情報にアクセスするには、googleにサインインしている必要があるというエラーメッセージ。  
-で、FirebaseのAuthenticationのサンプルをみて、実装。    
+FirebaseのAuthenticationのサンプルをみて、実装。    
 が、ApiException12500だったり、ApiException10というエラーでgoogleSignできず...    
+
+Firebase側のandroidアプリ設定にSHA1を挿入する。
+SHA1が挿入されると、google-services.jsonが自動的に新しいものに更新されるので、
+そのgoogle-services.jsonをプロジェクトの該当箇所に設置
+FirebaseのAuthenticationで、googleを有効にする。
+
 
 気づいた事  
 SHA1を入れ込んだ後、google-services.jsonは、  
@@ -45,7 +48,7 @@ SHA1を入れ込んだ後、google-services.jsonは、
 >           "client_type": 3  
 >         }  
 >       ],  
-上記のようになる。    
+上記のようになる。（certificate_hashにSHA1が埋め込まれる）    
 
 googleAPIConsol側では「OAuth2.0クライアントID」を新たに設定する必要はない。    
 （FireBaseが連携していてFireBase側が自動的にOAuth 2.0クライアントIDを作成する） 
@@ -53,10 +56,29 @@ googleAPIConsol側では「OAuth2.0クライアントID」を新たに設定す�
 
 ![スクリーンショット 2021-01-23 午後0 20 08](https://user-images.githubusercontent.com/8637088/105568016-ad9b6380-5d79-11eb-92a9-def28e127557.png)
 
-val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)  
-					.requestIdToken(getString(R.string.default_web_client_id))  
-					.requestEmail()  
-					.build()  
+サインイン方法
+1:---------
+fun GoogleSignIn_requestPermissions(){
+		GoogleSignIn.requestPermissions(
+				this,
+				RequestCode.REQUEST_GOOGLESIGNIN,
+				GoogleSignIn.getLastSignedInAccount(this),
+				fitnessOptions
+		)
+	}
+
+2:-----------
+fun FireBaseGoogleSignIn(){
+		val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+				.requestIdToken(getString(R.string.default_web_client_id))
+				.build()
+		var googleSignInClient: GoogleSignInClient
+		googleSignInClient = GoogleSignIn.getClient(this, gso)
+		val signInIntent = googleSignInClient.signInIntent
+		startActivityForResult(signInIntent, RequestCode.REQUEST_GOOGLESIGNIN)
+	}
+↑上記、どちらの方法でも、ログインできる。
+
 requestIdTokenに入れ込む値は、OAuth 2.0 クライアント ID内のweb_client_id。  
 この設定をやっても、ApiException12500で認証通らず...  
 
